@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeyad Shahin — Front-End Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1120;
+    --surface: #121B2E;
+    --surface-2: #17233A;
+    --line: #223047;
+    --text: #E7ECF5;
+    --muted: #8B96AC;
+    --accent: #5EEAD4;
+    --accent-dim: rgba(94,234,212,0.12);
+    --amber: #F5A623;
+    --radius: 10px;
+    --maxw: 1080px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
+  a{ color:inherit; text-decoration:none; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+  section{ padding:96px 0; border-bottom:1px solid var(--line); }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  h2.section-title{ font-size:clamp(26px,3.4vw,36px); font-weight:600; margin-bottom:40px; }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,17,32,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:68px;
+  }
+  .logo{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:18px; }
+  .logo span{ color:var(--accent); }
+  .nav-links{ display:flex; gap:28px; list-style:none; }
+  .nav-links a{
+    font-size:14px; color:var(--muted); font-weight:500;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--text); }
+  .nav-toggle{ display:none; background:none; border:1px solid var(--line); border-radius:6px; color:var(--text); width:40px; height:36px; font-size:18px; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:120px 0 100px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-wave{
+    position:absolute; inset:0; width:100%; height:100%;
+    opacity:0.5; pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:1; max-width:640px; }
+  .hero .eyebrow{ margin-bottom:22px; }
+  .hero h1{
+    font-size:clamp(38px,6vw,60px);
+    font-weight:700;
+    line-height:1.05;
+    margin-bottom:18px;
+  }
+  .hero h1 .accent{ color:var(--accent); }
+  .hero p.lead{
+    font-size:18px; color:var(--muted); max-width:520px; margin-bottom:34px;
+  }
+  .btn-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:8px;
+    font-weight:600; font-size:14.5px;
+    border:1px solid transparent;
+    cursor:pointer; transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn-primary{ background:var(--accent); color:#07141C; }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{ border-color:var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:start;
+  }
+  .about-grid p{ color:var(--muted); font-size:16px; margin-bottom:16px; max-width:56ch; }
+  .facts{ display:flex; flex-direction:column; gap:18px; }
+  .fact{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .fact .k{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .fact .v{ font-size:15px; }
+
+  /* ---------- EDUCATION (timeline) ---------- */
+  .timeline{ position:relative; padding-left:34px; }
+  .timeline::before{
+    content:""; position:absolute; left:9px; top:6px; bottom:6px; width:1px; background:var(--line);
+  }
+  .t-item{ position:relative; padding-bottom:40px; }
+  .t-item:last-child{ padding-bottom:0; }
+  .t-item::before{
+    content:""; position:absolute; left:-34px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--accent);
+  }
+  .t-item .t-date{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--accent); margin-bottom:6px; display:block; }
+  .t-item h3{ font-size:19px; margin-bottom:4px; }
+  .t-item .t-org{ color:var(--muted); font-size:14.5px; margin-bottom:10px; }
+  .t-item p.desc{ color:var(--muted); font-size:14.5px; max-width:58ch; }
+  .status-pill{
+    display:inline-block; margin-top:10px; font-family:'JetBrains Mono',monospace;
+    font-size:11.5px; padding:4px 10px; border-radius:20px;
+    background:var(--accent-dim); color:var(--accent); letter-spacing:.03em;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+  }
+  .skill-chip{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 14px; text-align:center; font-size:14.5px; font-weight:500;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .skill-chip:hover{ border-color:var(--accent); transform:translateY(-3px); }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:36px; display:grid; grid-template-columns:1fr; gap:26px;
+  }
+  .project-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .project-head h3{ font-size:24px; margin-bottom:6px; }
+  .project-head .sub{ color:var(--muted); font-size:14px; }
+  .tech-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tech-tag{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    padding:5px 10px; border-radius:6px;
+    background:var(--surface-2); border:1px solid var(--line); color:var(--accent);
+  }
+  .project-card p.p-desc{ color:var(--muted); font-size:15px; max-width:68ch; }
+  .features{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 20px; }
+  .features li{
+    font-size:14.5px; color:var(--text); padding-left:18px; position:relative;
+  }
+  .features li::before{
+    content:""; position:absolute; left:0; top:8px; width:6px; height:6px; background:var(--accent); border-radius:1px; transform:rotate(45deg);
+  }
+  .project-links{ display:flex; gap:12px; flex-wrap:wrap; padding-top:6px; border-top:1px solid var(--line); }
+  .link-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13.5px; font-weight:600; padding:10px 16px; border-radius:7px;
+    border:1px solid var(--line); color:var(--muted); cursor:default;
+  }
+  .link-btn.active{ color:var(--text); border-color:var(--accent); cursor:pointer; }
+  .link-btn.active:hover{ background:var(--accent-dim); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{ border-bottom:none; }
+  .contact-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .contact-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 18px; display:flex; flex-direction:column; gap:8px;
+  }
+  .contact-card .k{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); text-transform:uppercase; letter-spacing:.05em; }
+  .contact-card .v{ font-size:14.5px; word-break:break-word; }
+  .contact-card a.v:hover{ color:var(--accent); }
+
+  footer{
+    padding:32px 0; text-align:center; color:var(--muted); font-size:13px;
+  }
+  footer .mono{ color:var(--line); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .about-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:repeat(3,1fr); }
+    .contact-grid{ grid-template-columns:1fr 1fr; }
+    .features{ grid-template-columns:1fr; }
+  }
+  @media (max-width:640px){
+    section{ padding:64px 0; }
+    .nav-links{
+      position:absolute; top:68px; left:0; right:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      flex-direction:column; padding:18px 24px; gap:16px;
+      display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .nav-toggle{ display:block; }
+    .skills-grid{ grid-template-columns:repeat(2,1fr); }
+    .contact-grid{ grid-template-columns:1fr; }
+    .hero{ padding:88px 0 70px; }
+    .project-card{ padding:24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">Zeyad<span>.</span>dev</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-wave" viewBox="0 0 1080 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M0,300 C120,260 180,340 300,300 C420,260 480,340 600,300 C720,260 780,340 900,300 C980,275 1030,290 1080,300" fill="none" stroke="#5EEAD4" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M0,340 C120,300 180,380 300,340 C420,300 480,380 600,340 C720,300 780,380 900,340 C980,315 1030,330 1080,340" fill="none" stroke="#F5A623" stroke-opacity="0.18" stroke-width="1.5"/>
+    <path d="M0,260 C120,220 180,300 300,260 C420,220 480,300 600,260 C720,220 780,300 900,260 C980,235 1030,250 1080,260" fill="none" stroke="#5EEAD4" stroke-opacity="0.15" stroke-width="1"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Front-End Developer</div>
+    <h1>Zeyad Shahin<br><span class="accent">builds clean, responsive</span> interfaces.</h1>
+    <p class="lead">Junior Front-End Developer and Physics &amp; Computer Science student, focused on writing readable HTML/CSS/JS and Vue.js interfaces that work well on any screen.</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="eyebrow">About Me</div>
+      <h2 class="section-title">A bit of background</h2>
+      <p>I'm a junior Front-End Developer and a Physics &amp; Computer Science student at Damietta University. I completed ITI training in Front-End Development using Vue.js.</p>
+      <p>I'm passionate about building modern, responsive, and user-friendly websites, and I'm continuously working on improving my web development skills.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="k">Role</div><div class="v">Junior Front-End Developer</div></div>
+      <div class="fact"><div class="k">Studying</div><div class="v">Physics &amp; Computer Science, Damietta University</div></div>
+      <div class="fact"><div class="k">Training</div><div class="v">ITI — Front-End Development (Vue.js)</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">Education &amp; Training</div>
+    <h2 class="section-title">Where I've been learning</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-date">In Progress</span>
+        <h3>B.Sc., Double Major in Physics &amp; Computer Science</h3>
+        <div class="t-org">Damietta University — Faculty of Science</div>
+        <p class="desc">Currently studying toward a double major covering both Physics and Computer Science.</p>
+        <span class="status-pill">Currently Studying</span>
+      </div>
+      <div class="t-item">
+        <span class="t-date">Completed</span>
+        <h3>Front-End Development Track — Vue.js</h3>
+        <div class="t-org">Information Technology Institute (ITI)</div>
+        <p class="desc">Completed hands-on training focused on front-end development fundamentals and building applications with Vue.js.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Technical Skills</div>
+    <h2 class="section-title">Tools I work with</h2>
+    <div class="skills-grid">
+      <div class="skill-chip">HTML</div>
+      <div class="skill-chip">CSS</div>
+      <div class="skill-chip">JavaScript</div>
+      <div class="skill-chip">Vue.js</div>
+      <div class="skill-chip">Bootstrap</div>
+      <div class="skill-chip">Git</div>
+      <div class="skill-chip">GitHub</div>
+      <div class="skill-chip">Python</div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Projects</div>
+    <h2 class="section-title">What I've built</h2>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div>
+          <h3>Personal Portfolio Website</h3>
+          <div class="sub">Front-end portfolio built from scratch with vanilla HTML, CSS &amp; JavaScript</div>
+        </div>
+      </div>
+
+      <p class="p-desc">A training front-end website built from scratch with plain HTML, CSS, and JavaScript, using CSS custom properties to power a full dark/light theme switch. Structured around a fixed navbar, a hero section with a gradient image background, an about section, a three-card services section with a hover-reveal overlay, and a contact call-to-action.</p>
+
+      <div class="tech-row">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+      </div>
+
+      <ul class="features">
+        <li>Dark / light mode toggle (CSS variables)</li>
+        <li>Fixed, responsive navigation bar</li>
+        <li>Hero section with gradient background image</li>
+        <li>About section with image + intro text</li>
+        <li>Services cards (Web Design, Development, Support) with hover overlay</li>
+        <li>Contact section with call-to-action</li>
+        <li>Footer with social links</li>
+        <li>Smooth scroll-to-top button</li>
+      </ul>
+
+      <div class="project-links">
+        <span class="link-btn" title="Repository link to be added">GitHub Repo — coming soon</span>
+        <span class="link-btn" title="Live demo to be added">Live Demo — coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="section-title">Let's work together</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="k">Email</div>
+        <a class="v" href="mailto:zukhfgkh@gmail.com">zukhfgkh@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="k">Phone</div>
+        <a class="v" href="tel:01145100992">01145100992</a>
+      </div>
+      <div class="contact-card">
+        <div class="k">GitHub</div>
+        <a class="v" href="https://github.com/ZEYADSHAHIN2005" target="_blank" rel="noopener">github.com/ZEYADSHAHIN2005</a>
+      </div>
+      <div class="contact-card">
+        <div class="k">LinkedIn</div>
+        <a class="v" href="https://www.linkedin.com/in/zeyad-shahin-ba7443432" target="_blank" rel="noopener">linkedin.com/in/zeyad-shahin</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">// </span>Built by Zeyad Shahin — 2026
+  </div>
+</footer>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
